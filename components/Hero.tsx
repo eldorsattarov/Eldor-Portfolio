@@ -9,6 +9,8 @@ import { LangSwitch } from "./LangSwitch";
 import { SocialButtons } from "./SocialButtons";
 import { Magnetic } from "./Magnetic";
 import { IconArrowDown, IconDownload } from "./icons";
+import { ParticlePortrait } from "./ParticlePortrait";
+import { useIntroDone } from "./IntroProvider";
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
 
@@ -21,9 +23,9 @@ const letter: Variants = {
   show: { opacity: 1, y: 0, rotate: 0, transition: { duration: 1, ease } },
 };
 
-function Letters({ text, delay, className }: { text: string; delay: number; className?: string }) {
+function Letters({ text, delay, className, ready }: { text: string; delay: number; className?: string; ready: boolean }) {
   return (
-    <motion.span variants={word} custom={delay} initial="hidden" animate="show" className="inline-block">
+    <motion.span variants={word} custom={delay} initial="hidden" animate={ready ? "show" : "hidden"} className="inline-block">
       {text.split("").map((c, i) => (
         <motion.span key={i} variants={letter} className="inline-block">
           <motion.span
@@ -43,6 +45,8 @@ export function Hero() {
   const { t } = useLang();
   const clock = useTashkentClock();
   const ref = useRef<HTMLDivElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
+  const ready = useIntroDone();
 
   // mouse parallax
   const mx = useMotionValue(0);
@@ -51,14 +55,11 @@ export function Hero() {
   const smy = useSpring(my, { stiffness: 80, damping: 20 });
   const textX = useTransform(smx, (v) => v * 30);
   const textMY = useTransform(smy, (v) => v * 14);
-  const photoX = useTransform(smx, (v) => v * -16);
 
   // scroll parallax
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const nameY = useTransform(scrollYProgress, [0, 1], [0, -180]);
   const nameOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const photoY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
   const textY = useTransform([nameY, textMY], ([a, b]: number[]) => a + b);
 
   return (
@@ -110,41 +111,37 @@ export function Hero() {
           style={{ x: textX, y: textY, opacity: nameOpacity }}
           className="pointer-events-auto absolute inset-x-0 top-[150px] z-[1] sm:top-[108px] text-center font-display text-[clamp(110px,24vw,340px)] font-bold leading-[0.86] tracking-[-0.075em] whitespace-nowrap"
         >
-          <Letters text="ELDOR" delay={0.1} className="text-name-fill" />
+          <Letters text="ELDOR" delay={0.1} className="text-name-fill" ready={ready} />
         </motion.div>
 
-        {/* cut-out portrait */}
-        <motion.div
-          style={{ x: photoX, y: photoY, scale: photoScale }}
-          className="absolute inset-x-0 bottom-0 z-[2] mx-auto w-[300px] max-w-[78%] origin-bottom sm:w-[380px] lg:w-[430px]"
+        {/* cut-out portrait: particles assemble into it, then the real photo takes over */}
+        <div
+          ref={photoRef}
+          style={{ opacity: 0 }}
+          className="absolute inset-x-0 bottom-0 z-[2] mx-auto w-[300px] max-w-[78%] sm:w-[380px] lg:w-[430px]"
         >
-          <motion.div
-            initial={{ opacity: 0, y: 70 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.3, delay: 0.3, ease }}
-          >
-            <Image
-              src="/images/eldor-cut.webp"
-              alt="Eldor Sattarov"
-              width={1196}
-              height={2194}
-              priority
-              sizes="(max-width: 640px) 300px, 430px"
-              className="h-auto w-full"
-              style={{ filter: "drop-shadow(0 0 1px rgb(232 194 106 / .28)) drop-shadow(0 -6px 26px rgb(232 194 106 / .08))" }}
-            />
-          </motion.div>
-        </motion.div>
+          <Image
+            src="/images/eldor-cut.webp"
+            alt="Eldor Sattarov"
+            width={1196}
+            height={2194}
+            priority
+            sizes="(max-width: 640px) 300px, 430px"
+            className="h-auto w-full"
+            style={{ filter: "drop-shadow(0 0 1px rgb(232 194 106 / .28)) drop-shadow(0 -6px 26px rgb(232 194 106 / .08))" }}
+          />
+        </div>
+        <ParticlePortrait heroRef={ref} photoRef={photoRef} src="/images/eldor-cut.webp" aspect={2194 / 1196} start={ready} />
 
         {/* last name (front) */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-[150px] z-[3] text-center font-display text-[clamp(48px,10vw,148px)] font-semibold leading-[1.05] tracking-[-0.045em] whitespace-nowrap drop-shadow-[0_10px_28px_rgba(0,0,0,0.55)] sm:bottom-[200px]"
         >
-          <Letters text="SATTAROV" delay={0.55} className="text-gold-fill" />
+          <Letters text="SATTAROV" delay={0.9} className="text-gold-fill" ready={ready} />
           <motion.span
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            animate={ready ? { opacity: 1 } : undefined}
             transition={{ delay: 1.2, duration: 0.8 }}
             className="mt-2 flex justify-center"
           >
@@ -161,7 +158,7 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 z-[4] flex flex-wrap items-end justify-between gap-5 p-[22px] sm:p-[26px]">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ delay: 1.1, duration: 0.9, ease }}
             className="hidden max-w-[360px] flex-col gap-3 rounded-3xl border border-line bg-ink/60 px-[22px] py-5 backdrop-blur-[14px] sm:flex"
           >
@@ -174,7 +171,7 @@ export function Hero() {
 
           <motion.div
             initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ delay: 1.25, duration: 0.9, ease }}
             className="ml-auto flex items-center gap-3.5"
           >

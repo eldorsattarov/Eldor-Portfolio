@@ -27,9 +27,17 @@ export function SmoothScroll() {
     };
     document.addEventListener("click", onClick);
 
+    // the intro preloader locks scrolling while it plays
+    const lock = () => lenis.stop();
+    const unlock = () => lenis.start();
+    window.addEventListener("intro:lock", lock);
+    window.addEventListener("intro:unlock", unlock);
+
     return () => {
       cancelAnimationFrame(id);
       document.removeEventListener("click", onClick);
+      window.removeEventListener("intro:lock", lock);
+      window.removeEventListener("intro:unlock", unlock);
       lenis.destroy();
     };
   }, []);

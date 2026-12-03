@@ -7,10 +7,14 @@ import { Journey } from "@/components/Journey";
 import { Contact } from "@/components/Contact";
 import { Dock } from "@/components/Dock";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { IntroProvider } from "@/components/IntroProvider";
+import { Intro } from "@/components/Intro";
 
 export default function Home() {
   return (
+    <IntroProvider>
     <main>
+      <Intro />
       <ScrollProgress />
       <Hero />
       <TechMarquee />
@@ -21,5 +25,6 @@ export default function Home() {
       <Contact />
       <Dock />
     </main>
+    </IntroProvider>
   );
 }

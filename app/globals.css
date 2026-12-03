@@ -163,3 +163,12 @@ body {
   }
   .draw { stroke-dashoffset: 0; }
 }
+
+/* intro preloader: silver headline like the reference */
+.text-silver {
+  background-image: linear-gradient(180deg, #ffffff 0%, #d9dce2 45%, #8a909b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
