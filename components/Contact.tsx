@@ -79,15 +79,6 @@ function PortraitCard() {
         />
       </motion.div>
 
-      {/* open-to-work chip */}
-      <span
-        className="absolute top-[190px] left-5 z-[3] inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium text-accent backdrop-blur-md"
-        style={{ borderColor: "var(--accent-line)", background: "rgb(7 10 16 / .7)" }}
-      >
-        <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" />
-        {t.openToWork}
-      </span>
-
       {/* local-time chip */}
       <span className="float-y absolute top-[250px] right-4 z-[3] inline-flex flex-col rounded-2xl border border-line bg-ink/70 px-3.5 py-2.5 backdrop-blur-md">
         <span className="font-mono text-[10px] tracking-[0.08em] text-dim">{t.city.toUpperCase()}</span>

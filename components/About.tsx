@@ -133,7 +133,6 @@ export function About() {
             {"\n  "}focus: <span className="text-accent">&quot;React / Next.js&quot;</span>,
             {"\n  "}stack: [<span className="text-accent">&quot;React&quot;</span>, <span className="text-accent">&quot;Next.js&quot;</span>, <span className="text-accent">&quot;NestJS&quot;</span>, <span className="text-accent">&quot;PostgreSQL&quot;</span>],
             {"\n  "}experience: <span className="text-amber">6</span>,
-            {"\n  "}openToWork: <span className="text-[#8FB8FF]">true</span>,
             {"\n"}{"};"}
             {"\n"}
             <span className="text-dim">// </span>

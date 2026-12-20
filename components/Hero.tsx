@@ -94,8 +94,7 @@ export function Hero() {
           </a>
           <div className="hidden items-center gap-2.5 rounded-full border px-4 py-2 text-[13px] text-accent md:inline-flex" style={{ borderColor: "var(--accent-line)", background: "var(--accent-soft)" }}>
             <span className="pulse-dot h-2 w-2 rounded-full bg-accent" />
-            {t.openToWork}
-            <span className="text-mute">· {t.city} {clock}</span>
+            <span className="text-mute">{t.city} {clock}</span>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="hidden sm:block">
