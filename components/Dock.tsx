@@ -48,7 +48,7 @@ export function Dock() {
           animate={{ y: 0, opacity: 1, x: "-50%" }}
           exit={{ y: 100, opacity: 0, x: "-50%" }}
           transition={{ type: "spring", stiffness: 260, damping: 26 }}
-          className="fixed bottom-5 left-1/2 z-50 flex gap-1 rounded-full border border-line bg-[rgba(20,26,37,0.78)] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          className="fixed bottom-5 left-1/2 z-50 flex gap-1 rounded-full border border-line bg-[rgba(16,34,74,0.86)] p-1.5 shadow-[0_20px_50px_rgba(4,9,26,0.4)] backdrop-blur-xl"
         >
           {items.map(({ id, label, Icon }) => {
             const on = active === id;

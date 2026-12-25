@@ -20,7 +20,7 @@ export function Journey() {
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 1.6, ease: [0.77, 0, 0.18, 1] }}
-          className="absolute inset-x-0 top-0 hidden h-px origin-left bg-[rgba(237,237,234,0.25)] lg:block"
+          className="absolute inset-x-0 top-0 hidden h-px origin-left bg-[rgb(var(--fg-rgb)/0.25)] lg:block"
         />
         {items.map((j, i) => {
           const last = i === items.length - 1;
@@ -31,12 +31,12 @@ export function Journey() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.8, delay: 0.3 + i * 0.15, ease: [0.2, 0.8, 0.2, 1] }}
-              className="relative flex flex-col gap-2.5 border-t border-[rgba(237,237,234,0.2)] pt-9 pr-7 pb-10 lg:border-t-0"
+              className="relative flex flex-col gap-2.5 border-t border-[rgb(var(--fg-rgb)/0.2)] pt-9 pr-7 pb-10 lg:border-t-0"
             >
               <span
                 aria-hidden
                 className={`absolute -top-2 left-0 h-[15px] w-[15px] rounded-full ${
-                  last ? "pulse-dot bg-accent" : "border-2 border-[rgba(237,237,234,0.6)] bg-ink"
+                  last ? "pulse-dot bg-accent" : "border-2 border-[rgb(var(--fg-rgb)/0.6)] bg-ink"
                 }`}
               />
               <span className={`font-display text-5xl leading-none font-bold tracking-[-0.05em] ${last ? "text-accent" : ""}`}>{j.year}</span>

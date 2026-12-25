@@ -13,7 +13,7 @@ export function TechMarquee() {
           </span>
         ))}
       </div>
-      <div className="marquee-rev flex w-max gap-8 font-display text-[clamp(28px,3vw,40px)] font-semibold tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgba(237,237,234,0.45)]">
+      <div className="marquee-rev flex w-max gap-8 font-display text-[clamp(28px,3vw,40px)] font-semibold tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgb(var(--fg-rgb)/0.45)]">
         {b.map((x, i) => (
           <span key={i} className="inline-flex items-center gap-8 whitespace-nowrap">
             {x}

@@ -9,7 +9,7 @@ import { SectionTitle } from "./SectionTitle";
 import { IconCap, IconDownload } from "./icons";
 
 const tile =
-  "rounded-[28px] border border-line bg-card transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-[rgba(237,237,234,0.26)]";
+  "rounded-[28px] border border-line bg-card transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-[rgb(var(--fg-rgb)/0.26)]";
 
 function Tile({ className = "", delay = 0, children }: { className?: string; delay?: number; children: React.ReactNode }) {
   return (
@@ -46,7 +46,7 @@ export function About() {
             />
             <span className="flex flex-col">
               <span className="font-display text-[17px] font-semibold">Eldor Sattarov</span>
-              <span className="text-[13px] text-mute">{t.role} · React / Next.js</span>
+              <span className="text-[13px] text-mute">{t.role} · React / Node.js</span>
             </span>
           </div>
           <h3 className="font-display text-[clamp(28px,2.6vw,40px)] font-semibold leading-[1.08] tracking-[-0.03em]">
@@ -59,7 +59,7 @@ export function About() {
               <a
                 href={t.cvHref}
                 download
-                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-4 text-[13px] font-semibold text-ink transition hover:-translate-y-0.5 hover:brightness-110"
+                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-gold px-4 text-[13px] font-semibold text-on-gold transition hover:-translate-y-0.5 hover:brightness-110"
               >
                 <IconDownload size={15} />
                 {t.cv}
@@ -69,9 +69,9 @@ export function About() {
                   key={c.label}
                   href={c.href}
                   {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-chip px-3.5 text-[13px] text-fg transition hover:-translate-y-0.5 hover:border-transparent hover:bg-accent hover:text-ink"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-chip px-3.5 text-[13px] text-fg transition hover:-translate-y-0.5 hover:border-transparent hover:bg-gold hover:text-on-gold"
                 >
-                  <span className="font-mono text-[11px] text-accent">{c.short}</span>
+                  <span className="font-mono text-[11px] text-mute">{c.short}</span>
                   {c.value}
                 </a>
               ))}
@@ -111,7 +111,7 @@ export function About() {
           <span className="font-mono text-xs tracking-[0.08em] text-dim">{t.langLabel}</span>
           <div className="flex gap-2">
             {["UZ", "RU", "EN"].map((l) => (
-              <span key={l} className="flex-1 rounded-[14px] bg-[#161D29] py-3.5 text-center font-display text-2xl font-semibold">
+              <span key={l} className="flex-1 rounded-[14px] bg-chip py-3.5 text-center font-display text-2xl font-semibold">
                 {l}
               </span>
             ))}
@@ -120,19 +120,19 @@ export function About() {
         </Tile>
 
         {/* code */}
-        <Tile className="flex flex-col overflow-hidden sm:col-span-2">
-          <div className="flex items-center gap-2 border-b border-[rgba(237,237,234,0.08)] px-5 py-3.5">
+        <Tile className="theme-navy flex flex-col overflow-hidden sm:col-span-2">
+          <div className="flex items-center gap-2 border-b border-[rgb(var(--fg-rgb)/0.08)] px-5 py-3.5">
             {[0, 1, 2].map((i) => (
-              <span key={i} className="h-[11px] w-[11px] rounded-full bg-[#323B4B]" />
+              <span key={i} className="h-[11px] w-[11px] rounded-full bg-[#33488A]" />
             ))}
             <span className="ml-2.5 font-mono text-xs text-dim">eldor.ts</span>
           </div>
           <pre className="overflow-x-auto px-6 py-5 font-mono text-[13.5px] leading-[1.8] text-soft">
-            <span className="text-[#8FB8FF]">const</span> eldor = {"{"}
-            {"\n  "}role: <span className="text-accent">&quot;Middle+ Frontend Engineer&quot;</span>,
-            {"\n  "}focus: <span className="text-accent">&quot;React / Next.js&quot;</span>,
+            <span className="text-dim">const</span> eldor = {"{"}
+            {"\n  "}role: <span className="text-accent">&quot;Fullstack Engineer&quot;</span>,
+            {"\n  "}focus: <span className="text-accent">&quot;Frontend + Backend&quot;</span>,
             {"\n  "}stack: [<span className="text-accent">&quot;React&quot;</span>, <span className="text-accent">&quot;Next.js&quot;</span>, <span className="text-accent">&quot;NestJS&quot;</span>, <span className="text-accent">&quot;PostgreSQL&quot;</span>],
-            {"\n  "}experience: <span className="text-amber">6</span>,
+            {"\n  "}experience: <span className="text-accent">6</span>,
             {"\n"}{"};"}
             {"\n"}
             <span className="text-dim">// </span>

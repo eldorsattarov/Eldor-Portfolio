@@ -18,10 +18,14 @@ export default function Home() {
       <ScrollProgress />
       <Hero />
       <TechMarquee />
-      <About />
-      <Skills />
+      <div className="theme-cream rounded-[36px] bg-ink sm:rounded-[48px]">
+        <About />
+        <Skills />
+      </div>
       <Work />
-      <Journey />
+      <div className="theme-cream mb-[14px] rounded-[36px] bg-ink pt-12 sm:rounded-[48px]">
+        <Journey />
+      </div>
       <Contact />
       <Dock />
     </main>

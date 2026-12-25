@@ -44,18 +44,18 @@ function PortraitCard() {
     >
       {/* framed panel (photo breaks out above it) */}
       <div
-        className="line-grid absolute inset-x-0 top-[170px] bottom-0 overflow-hidden rounded-[32px] border bg-[#0B1019]"
+        className="line-grid absolute inset-x-0 top-[170px] bottom-0 overflow-hidden rounded-[32px] border bg-card"
         style={{ borderColor: "var(--accent-line)" }}
       >
         <div
           aria-hidden
           className="absolute -bottom-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full"
-          style={{ background: "radial-gradient(circle, rgb(232 194 106 / .28) 0%, transparent 62%)" }}
+          style={{ background: "radial-gradient(circle, var(--accent-halo) 0%, transparent 62%)" }}
         />
         {/* giant initials behind */}
         <span
           aria-hidden
-          className="absolute top-6 left-1/2 -translate-x-1/2 font-display text-[200px] leading-none font-bold tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_rgba(232,194,106,0.35)]"
+          className="absolute top-6 left-1/2 -translate-x-1/2 font-display text-[200px] leading-none font-bold tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_rgb(var(--fg-rgb)/0.3)]"
         >
           ES
         </span>
@@ -89,14 +89,14 @@ function PortraitCard() {
       <div className="absolute inset-x-4 bottom-4 z-[3] flex items-center justify-between gap-3 rounded-2xl border border-line bg-ink/70 px-4 py-3.5 backdrop-blur-xl">
         <span className="flex flex-col">
           <span className="font-display text-[17px] font-semibold">Eldor Sattarov</span>
-          <span className="text-[13px] text-soft">{t.role} · React / Next.js</span>
+          <span className="text-[13px] text-soft">{t.role} · React / Node.js</span>
         </span>
         <a
           href="https://t.me/developer_ES"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Telegram"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-ink transition hover:rotate-12"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold text-on-gold transition hover:rotate-12"
         >
           <IconTelegram />
         </a>
@@ -111,7 +111,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="px-[14px] pb-[14px]">
-      <div className="relative mx-auto max-w-[1412px] overflow-hidden rounded-[36px] border border-[rgba(237,237,234,0.08)] bg-panel pb-9">
+      <div className="relative mx-auto max-w-[1412px] overflow-hidden rounded-[36px] border border-[rgb(var(--fg-rgb)/0.08)] bg-panel pb-9">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-[120px] -bottom-[200px] h-[760px] w-[760px] rounded-full"
@@ -145,11 +145,11 @@ export function Contact() {
                   <a
                     href={c.href}
                     {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group flex items-center gap-5 border-b border-line px-3 py-5 transition-[background-color,padding] duration-500 hover:bg-[rgba(237,237,234,0.05)] hover:pl-7"
+                    className="group flex items-center gap-5 border-b border-line px-3 py-5 transition-[background-color,padding] duration-500 hover:bg-[rgb(var(--fg-rgb)/0.05)] hover:pl-7"
                   >
                     <span className="hidden w-24 shrink-0 font-mono text-xs tracking-[0.06em] text-dim sm:inline">{c.label}</span>
                     <span className="min-w-0 flex-1 font-display text-[clamp(18px,2vw,26px)] tracking-[-0.02em] break-words">{c.value}</span>
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[rgba(237,237,234,0.18)] transition duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-accent group-hover:text-ink">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[rgb(var(--fg-rgb)/0.18)] transition duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-gold group-hover:text-on-gold">
                       <IconArrowUpRight />
                     </span>
                   </a>
@@ -163,7 +163,7 @@ export function Contact() {
                   href="https://t.me/developer_ES"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[54px] items-center gap-2.5 rounded-full bg-accent px-7 text-[15px] font-semibold text-ink transition hover:brightness-110"
+                  className="inline-flex min-h-[54px] items-center gap-2.5 rounded-full bg-gold px-7 text-[15px] font-semibold text-on-gold transition hover:brightness-110"
                 >
                   <IconTelegram />
                   {t.writeTg}
@@ -183,7 +183,7 @@ export function Contact() {
           <PortraitCard />
         </div>
 
-        <footer className="relative z-[2] mt-16 flex flex-wrap justify-between gap-3 border-t border-[rgba(237,237,234,0.08)] px-6 pt-6 pb-20 text-[13px] text-dim sm:px-10">
+        <footer className="relative z-[2] mt-16 flex flex-wrap justify-between gap-3 border-t border-[rgb(var(--fg-rgb)/0.08)] px-6 pt-6 pb-20 text-[13px] text-dim sm:px-10">
           <span>© {new Date().getFullYear()} Eldor Sattarov</span>
           <span>{t.footer}</span>
           <a href="#top" className="text-mute transition hover:text-fg">

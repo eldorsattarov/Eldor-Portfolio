@@ -32,8 +32,8 @@ function StackCard({
     <div className="lg:sticky" style={{ top: 40 + i * 24 }}>
       <motion.article
         style={{ scale }}
-        className={`grid origin-top grid-cols-1 gap-8 rounded-[36px] border border-line p-6 shadow-[0_-24px_60px_rgba(0,0,0,0.5)] sm:p-10 lg:min-h-[520px] lg:grid-cols-2 lg:gap-10 ${
-          i % 2 ? "bg-card-2" : "bg-card"
+        className={`grid origin-top grid-cols-1 gap-8 rounded-[36px] border border-line p-6 shadow-[0_-24px_60px_rgba(4,9,26,0.45)] sm:p-10 lg:min-h-[520px] lg:grid-cols-2 lg:gap-10 ${
+          i % 2 ? "theme-cream bg-panel" : "theme-navy bg-card"
         }`}
       >
         <div className="flex flex-col gap-[18px]">
@@ -61,7 +61,7 @@ function StackCard({
           </dl>
           <div className="flex flex-wrap gap-2">
             {p.tech.map((x) => (
-              <span key={x} className="rounded-lg border border-[rgba(237,237,234,0.16)] px-3 py-1.5 font-mono text-xs">
+              <span key={x} className="rounded-lg border border-[rgb(var(--fg-rgb)/0.16)] px-3 py-1.5 font-mono text-xs">
                 {x}
               </span>
             ))}
@@ -121,17 +121,16 @@ export function Work() {
                 href="https://t.me/developer_ES"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[54px] items-center gap-2.5 rounded-full border px-[26px] text-[15px] font-semibold text-accent transition hover:bg-accent hover:text-ink"
-                style={{ borderColor: "var(--accent-line)" }}
+                className="inline-flex min-h-[54px] items-center gap-2.5 rounded-full bg-gold px-[26px] text-[15px] font-semibold text-on-gold transition hover:brightness-110"
               >
                 {t.moreCta}
                 <IconArrowUpRight />
               </a>
             </Magnetic>
           </div>
-          <div className="flex flex-wrap gap-2 border-t border-[rgba(237,237,234,0.08)] pt-6">
+          <div className="flex flex-wrap gap-2 border-t border-[rgb(var(--fg-rgb)/0.08)] pt-6">
             {t.moreTags.map((x) => (
-              <span key={x} className="rounded-full border border-[rgba(237,237,234,0.08)] bg-chip px-3.5 py-2 text-[13px] text-soft">
+              <span key={x} className="rounded-full border border-[rgb(var(--fg-rgb)/0.08)] bg-chip px-3.5 py-2 text-[13px] text-soft">
                 {x}
               </span>
             ))}

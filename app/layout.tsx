@@ -9,13 +9,13 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.eldorsattarov.uz"),
-  title: "Eldor Sattarov — Middle+ Frontend Engineer (React/Next.js)",
+  title: "Eldor Sattarov — Fullstack Engineer (React, Next.js, Node.js)",
   description:
-    "Middle+ Frontend Engineer from Tashkent: React, Next.js, TypeScript, plus backend. Interfaces for aviation, banking and security systems.",
+    "Fullstack Engineer from Tashkent: React, Next.js, TypeScript and backend. Systems for aviation, banking and security.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Eldor Sattarov — Middle+ Frontend Engineer (React/Next.js)",
-    description: "React · Next.js · TypeScript — Tashkent, Uzbekistan.",
+    title: "Eldor Sattarov — Fullstack Engineer (React, Next.js, Node.js)",
+    description: "React · Next.js · Node.js · TypeScript — Tashkent, Uzbekistan.",
     url: "/",
     siteName: "Eldor Sattarov",
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#070a10" };
+export const viewport: Viewport = { themeColor: "#0b1636" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

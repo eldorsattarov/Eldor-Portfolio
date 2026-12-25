@@ -1,19 +1,26 @@
 @import "tailwindcss";
 
+/*
+ * Color rule: two harmonious colors carry the whole page (navy + cream) and
+ * a third one (gold) is reserved for buttons, so the action always stands out.
+ * Sections pick a side with .theme-navy / .theme-cream; "accent" is the strong
+ * tone of the current side, "gold" never changes.
+ */
 @theme {
-  --color-ink: #070a10;
-  --color-panel: #0b0f17;
-  --color-card: #0d1119;
-  --color-card-2: #111725;
-  --color-well: #090d15;
-  --color-chip: #141a25;
-  --color-line: rgb(237 237 234 / 0.1);
-  --color-fg: #ededea;
-  --color-soft: #c9cbc5;
-  --color-mute: #a7a9a3;
-  --color-dim: #7c7f78;
-  --color-accent: #e8c26a;
-  --color-amber: #f2b66d;
+  --color-ink: #0b1636;
+  --color-panel: #0e1c42;
+  --color-card: #10224a;
+  --color-well: #0b1838;
+  --color-chip: #1a2e60;
+  --color-line: rgb(250 243 225 / 0.14);
+  --color-fg: #faf3e1;
+  --color-soft: #dad9dc;
+  --color-mute: #b8c2e0;
+  --color-dim: #93a2cf;
+  --color-accent: #faf3e1;
+  --color-tint: #5c78d8;
+  --color-gold: #e7ad39;
+  --color-on-gold: #0b1636;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-grotesk), var(--font-inter), sans-serif;
@@ -24,11 +31,50 @@
   --font-inter: "Inter Variable";
   --font-grotesk: "Space Grotesk Variable";
   --font-mono-jb: "JetBrains Mono Variable";
-  --accent: #e8c26a;
-  --accent-soft: rgb(232 194 106 / 0.12);
-  --accent-mid: rgb(232 194 106 / 0.55);
-  --accent-line: rgb(232 194 106 / 0.4);
-  --accent-halo: rgb(232 194 106 / 0.16);
+}
+
+@layer base {
+  :root,
+  .theme-navy {
+    --color-ink: #0b1636;
+    --color-panel: #0e1c42;
+    --color-card: #10224a;
+    --color-well: #0b1838;
+    --color-chip: #1a2e60;
+    --color-line: rgb(250 243 225 / 0.14);
+    --color-fg: #faf3e1;
+    --color-soft: #dad9dc;
+    --color-mute: #b8c2e0;
+    --color-dim: #93a2cf;
+    --color-accent: #faf3e1;
+    --fg-rgb: 250 243 225;
+    --accent: #faf3e1;
+    --accent-soft: rgb(250 243 225 / 0.1);
+    --accent-mid: rgb(250 243 225 / 0.5);
+    --accent-line: rgb(250 243 225 / 0.32);
+    --accent-halo: rgb(92 120 216 / 0.3);
+    color: var(--color-fg);
+  }
+  .theme-cream {
+    --color-ink: #faf3e1;
+    --color-panel: #faf3e1;
+    --color-card: #fffaf0;
+    --color-well: #f3e9d2;
+    --color-chip: #f3e9d2;
+    --color-line: rgb(16 34 74 / 0.16);
+    --color-fg: #10224a;
+    --color-soft: #2c3c66;
+    --color-mute: #46557c;
+    --color-dim: #5a678b;
+    --color-accent: #10224a;
+    --fg-rgb: 16 34 74;
+    --accent: #10224a;
+    --accent-soft: rgb(16 34 74 / 0.07);
+    --accent-mid: rgb(16 34 74 / 0.4);
+    --accent-line: rgb(16 34 74 / 0.28);
+    --accent-halo: rgb(16 34 74 / 0.1);
+    color: var(--color-fg);
+  }
 }
 
 /* Desktop: render the whole design at 80% so it looks compact at 100% browser zoom */
@@ -58,23 +104,23 @@ body {
 
 /* -------- utilities -------- */
 .dot-grid {
-  background-image: radial-gradient(rgb(237 237 234 / 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(var(--fg-rgb) / 0.06) 1px, transparent 1px);
   background-size: 16px 16px;
 }
 .line-grid {
-  background-image: linear-gradient(rgb(237 237 234 / 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(237 237 234 / 0.04) 1px, transparent 1px);
+  background-image: linear-gradient(rgb(var(--fg-rgb) / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--fg-rgb) / 0.04) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 .text-name-fill {
-  background-image: linear-gradient(180deg, #f6f4ee 0%, rgb(246 244 238 / 0.92) 38%, rgb(246 244 238 / 0.18) 82%, rgb(246 244 238 / 0.04) 100%);
+  background-image: linear-gradient(180deg, #faf3e1 0%, rgb(250 243 225 / 0.92) 38%, rgb(250 243 225 / 0.18) 82%, rgb(250 243 225 / 0.04) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
-.text-gold-fill {
-  background-image: linear-gradient(180deg, #fff3d1 0%, var(--accent) 48%, rgb(232 194 106 / 0.55) 100%);
+.text-cream-fill {
+  background-image: linear-gradient(180deg, #ffffff 0%, #faf3e1 48%, #c9c8d2 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -82,7 +128,7 @@ body {
 }
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgb(237 237 234 / 0.6);
+  -webkit-text-stroke: 1.5px rgb(var(--fg-rgb) / 0.6);
 }
 
 /* -------- keyframes -------- */
@@ -162,13 +208,4 @@ body {
     transition-duration: 0.01ms !important;
   }
   .draw { stroke-dashoffset: 0; }
-}
-
-/* intro preloader: silver headline like the reference */
-.text-silver {
-  background-image: linear-gradient(180deg, #ffffff 0%, #d9dce2 45%, #8a909b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
 }

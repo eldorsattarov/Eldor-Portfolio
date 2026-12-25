@@ -127,17 +127,24 @@ export function Hero() {
             priority
             sizes="(max-width: 640px) 300px, 430px"
             className="h-auto w-full"
-            style={{ filter: "drop-shadow(0 0 1px rgb(232 194 106 / .28)) drop-shadow(0 -6px 26px rgb(232 194 106 / .08))" }}
+            style={{ filter: "drop-shadow(0 0 1px rgb(250 243 225 / .22)) drop-shadow(0 -6px 26px rgb(92 120 216 / .18))" }}
           />
         </div>
         <ParticlePortrait heroRef={ref} photoRef={photoRef} src="/images/eldor-cut.webp" aspect={2194 / 1196} start={ready} />
+
+        {/* navy shade: keeps the cream last name readable over the white shirt */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[68%]"
+          style={{ background: "linear-gradient(to top, rgb(11 22 54 / 0.94) 0%, rgb(11 22 54 / 0.8) 45%, rgb(11 22 54 / 0.62) 66%, transparent 100%)" }}
+        />
 
         {/* last name (front) */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-[150px] z-[3] text-center font-display text-[clamp(48px,10vw,148px)] font-semibold leading-[1.05] tracking-[-0.045em] whitespace-nowrap drop-shadow-[0_10px_28px_rgba(0,0,0,0.55)] sm:bottom-[200px]"
         >
-          <Letters text="SATTAROV" delay={0.9} className="text-gold-fill" ready={ready} />
+          <Letters text="SATTAROV" delay={0.9} className="text-cream-fill" ready={ready} />
           <motion.span
             initial={{ opacity: 0 }}
             animate={ready ? { opacity: 1 } : undefined}
@@ -146,12 +153,12 @@ export function Hero() {
           >
             <span className="inline-flex items-center gap-3 rounded-full border border-line bg-ink/70 px-4 py-2 font-mono text-[10px] font-normal tracking-[0.3em] text-soft backdrop-blur-md sm:gap-3.5 sm:text-xs">
               <span className="h-px w-5 sm:w-10" style={{ background: "var(--accent)" }} />
-              MIDDLE+ FRONTEND ENGINEER
+              FULLSTACK ENGINEER
               <span className="h-px w-5 sm:w-10" style={{ background: "var(--accent)" }} />
             </span>
           </motion.span>
         </div>
-        <h1 className="sr-only">Eldor Sattarov — Middle+ Frontend Engineer (React/Next.js)</h1>
+        <h1 className="sr-only">Eldor Sattarov — Fullstack Engineer (React, Next.js, Node.js)</h1>
 
         {/* bottom row */}
         <div className="absolute inset-x-0 bottom-0 z-[4] flex flex-wrap items-end justify-between gap-5 p-[22px] sm:p-[26px]">
@@ -163,7 +170,7 @@ export function Hero() {
           >
             <span className="flex flex-col">
               <span className="font-display text-xl font-semibold tracking-[-0.02em] text-accent">{t.role}</span>
-              <span className="font-mono text-[11px] tracking-[0.08em] text-dim">REACT / NEXT.JS · TYPESCRIPT</span>
+              <span className="font-mono text-[11px] tracking-[0.08em] text-dim">REACT / NEXT.JS · NODE.JS · TYPESCRIPT</span>
             </span>
             <p className="text-[15px] leading-relaxed text-soft">{t.heroLead}</p>
           </motion.div>
@@ -177,7 +184,7 @@ export function Hero() {
             <a
               href={t.cvHref}
               download
-              className="hidden min-h-[54px] items-center gap-2 rounded-full border border-line bg-ink/60 px-5 text-sm font-semibold backdrop-blur-md transition hover:border-transparent hover:bg-accent hover:text-ink lg:inline-flex"
+              className="hidden min-h-[54px] items-center gap-2 rounded-full border border-line bg-ink/60 px-5 text-sm font-semibold backdrop-blur-md transition hover:border-transparent hover:bg-gold hover:text-on-gold lg:inline-flex"
             >
               <IconDownload />
               {t.cv}
@@ -196,11 +203,11 @@ export function Hero() {
                   <defs>
                     <path id="hero-circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
                   </defs>
-                  <text fill="#C9CBC5" style={{ fontFamily: "var(--font-mono-jb)", fontSize: 15, letterSpacing: 3.6 }}>
+                  <text fill="var(--color-soft)" style={{ fontFamily: "var(--font-mono-jb)", fontSize: 15, letterSpacing: 3.6 }}>
                     <textPath href="#hero-circ">{t.badge}</textPath>
                   </text>
                 </svg>
-                <span className="inline-flex h-[62px] w-[62px] items-center justify-center rounded-full bg-accent text-ink">
+                <span className="inline-flex h-[62px] w-[62px] items-center justify-center rounded-full bg-gold text-on-gold">
                   <IconArrowDown size={24} />
                 </span>
               </a>

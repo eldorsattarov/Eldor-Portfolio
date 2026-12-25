@@ -16,7 +16,7 @@ export function Skills() {
     <section id="skills" className="mx-auto flex max-w-[1320px] flex-col gap-8 px-5 pt-12 pb-24 sm:px-8">
       <SectionTitle title={t.skillsTitle} aside={<span className="max-w-80 text-[15px] text-mute">{t.skillsLead}</span>} />
 
-      <div className="flex flex-col border-t border-[rgba(237,237,234,0.18)]">
+      <div className="flex flex-col border-t border-[rgb(var(--fg-rgb)/0.18)]">
         {t.services.map(([title, desc], i) => {
           const isOpen = open === i;
           return (

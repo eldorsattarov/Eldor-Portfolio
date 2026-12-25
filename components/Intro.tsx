@@ -74,7 +74,7 @@ export function Intro() {
         <motion.div
           key="intro"
           aria-hidden
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#050608]"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-ink"
           animate={phase === "exit" ? { y: "-100%" } : { y: 0 }}
           transition={{ duration: 0.8, ease }}
           exit={{ opacity: 0 }}
@@ -82,7 +82,7 @@ export function Intro() {
           {/* spotlight */}
           <motion.div
             className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{ background: "radial-gradient(circle, rgb(255 255 255 / .13) 0%, transparent 65%)" }}
+            style={{ background: "radial-gradient(circle, rgb(92 120 216 / .28) 0%, transparent 65%)" }}
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: showWord ? 0.55 : 1, scale: showWord ? 1.6 : 1 }}
             transition={{ duration: 1.1, ease: "easeOut" }}
@@ -99,14 +99,14 @@ export function Intro() {
                   exit={{ rotate: 90, opacity: 0, transition: { duration: 0.45, ease } }}
                 >
                   <motion.span
-                    className="block w-[0.12em] rounded-full bg-white"
+                    className="block w-[0.12em] rounded-full bg-fg"
                     style={{ height: "0.55em", transformOrigin: "50% 100%" }}
                     initial={{ scaleY: 0, opacity: 0 }}
                     animate={phase === "bang" ? { scaleY: 1, opacity: 1 } : { scaleY: 0, opacity: 0 }}
                     transition={{ duration: 0.45, ease }}
                   />
                   <motion.span
-                    className="block h-[0.13em] w-[0.13em] rounded-full bg-white shadow-[0_0_30px_rgba(255,255,255,0.7)]"
+                    className="block h-[0.13em] w-[0.13em] rounded-full bg-fg shadow-[0_0_30px_rgb(var(--fg-rgb)/0.7)]"
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: "spring", stiffness: 300, damping: 14, delay: 0.15 }}
@@ -122,7 +122,7 @@ export function Intro() {
                   return (
                     <motion.span
                       key={`${i}-${ch}`}
-                      className="text-silver inline-block"
+                      className="text-cream-fill inline-block"
                       style={{ transformOrigin: entering ? "0% 100%" : "50% 50%" }}
                       initial={entering ? { rotate: 90, opacity: 0, y: "-0.2em" } : { rotateX: 90, opacity: 0 }}
                       animate={{ rotate: 0, rotateX: 0, opacity: 1, y: 0 }}

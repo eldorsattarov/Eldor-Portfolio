@@ -2,10 +2,10 @@
 import type { ProjectKey } from "@/lib/i18n";
 import { IconCheck, IconX } from "../icons";
 
-const card = "rounded-[14px] border border-[rgba(237,237,234,0.06)] bg-[#0E1420]";
+const card = "rounded-[14px] border border-[rgb(var(--fg-rgb)/0.06)] bg-[#122450]";
 const lbl = "font-mono text-[9.5px] tracking-[0.08em] text-dim";
 
-function Sk({ w, h = 7, c = "#2C3546" }: { w: number; h?: number; c?: string }) {
+function Sk({ w, h = 7, c = "#384E92" }: { w: number; h?: number; c?: string }) {
   return <span className="block rounded" style={{ width: `${w}%`, height: h, background: c }} />;
 }
 
@@ -15,8 +15,8 @@ function Chip({ kind, children }: { kind: ChipKind; children: React.ReactNode })
     kind === "ok"
       ? { background: "var(--accent-soft)", color: "var(--accent)" }
       : kind === "warn"
-        ? { background: "rgba(242,182,109,0.14)", color: "#F2B66D" }
-        : { background: "rgba(237,237,234,0.07)", color: "#A7A9A3" };
+        ? { background: "transparent", color: "var(--accent)", boxShadow: "inset 0 0 0 1px var(--accent-line)" }
+        : { background: "rgb(var(--fg-rgb)/0.07)", color: "#B8C2E0" };
   return (
     <span className="rounded-full px-[9px] py-1 font-mono text-[9.5px] tracking-[0.06em] whitespace-nowrap" style={st}>
       {children}
@@ -28,15 +28,15 @@ export function Window({ title, children }: { title: string; children: React.Rea
   return (
     <div
       aria-hidden
-      className="flex min-h-[400px] flex-col overflow-hidden rounded-3xl border border-[rgba(237,237,234,0.08)] bg-well shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_30px_60px_rgba(0,0,0,0.35)]"
+      className="flex min-h-[400px] flex-col overflow-hidden theme-navy rounded-3xl border border-[rgb(var(--fg-rgb)/0.08)] bg-well shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_30px_60px_rgba(0,0,0,0.35)]"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-[rgba(237,237,234,0.06)] bg-[#0B1019] px-4 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-[rgb(var(--fg-rgb)/0.06)] bg-[#0D1B3E] px-4 py-3">
         <span className="flex gap-1.5">
           {[0, 1, 2].map((i) => (
-            <span key={i} className="h-[9px] w-[9px] rounded-full bg-[#2A3242]" />
+            <span key={i} className="h-[9px] w-[9px] rounded-full bg-[#33488A]" />
           ))}
         </span>
-        <span className="truncate rounded-lg bg-[#111725] px-3 py-1 font-mono text-[11px] text-dim">{title}</span>
+        <span className="truncate rounded-lg bg-[#162A5A] px-3 py-1 font-mono text-[11px] text-dim">{title}</span>
         <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.08em] text-accent">
           <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" />
           LIVE
@@ -64,7 +64,7 @@ function Aero() {
           <span
             key={i}
             className="inline-flex h-8 w-8 items-center justify-center rounded-[10px]"
-            style={i === 0 ? { background: "var(--accent-soft)", color: "var(--accent)" } : { background: "#141B27", color: "#5E6676" }}
+            style={i === 0 ? { background: "var(--accent-soft)", color: "var(--accent)" } : { background: "#1A2E60", color: "#8A9ACB" }}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d={d} />
@@ -78,9 +78,9 @@ function Aero() {
         </div>
         <div className="grid grid-cols-3 gap-2">
           {[
-            ["EQUIPMENT", 62, "#2C3546", "#7C7F78"],
+            ["EQUIPMENT", 62, "#384E92", "#93A2CF"],
             ["ONLINE", 48, "var(--accent-mid)", "var(--accent)"],
-            ["SERVICE", 30, "rgba(242,182,109,0.5)", "#F2B66D"],
+            ["SERVICE", 30, "#5C70B0", "#8A9ACB"],
           ].map(([n, w, c, dot]) => (
             <div key={n as string} className={`flex flex-col gap-2.5 p-3 ${card}`}>
               <span className={`flex items-center gap-1.5 ${lbl}`}>
@@ -101,7 +101,7 @@ function Aero() {
                 style={{
                   height: `${h}%`,
                   animationDelay: `${(i * 0.13).toFixed(2)}s`,
-                  background: i === BAR_H.length - 1 ? "var(--accent)" : i % 3 === 0 ? "rgb(232 194 106 / .45)" : "#212938",
+                  background: i === BAR_H.length - 1 ? "var(--accent)" : i % 3 === 0 ? "var(--accent-line)" : "#2A3D78",
                 }}
               />
             ))}
@@ -113,10 +113,10 @@ function Aero() {
             ["WTMD · T2-A02", "warn", "SERVICE"],
             ["ETD · T1-C01", "ok", "ONLINE"],
           ].map(([n, k, s]) => (
-            <div key={n} className="flex items-center gap-2.5 rounded-[10px] bg-[#0E1420] px-2.5 py-2">
+            <div key={n} className="flex items-center gap-2.5 rounded-[10px] bg-[#122450] px-2.5 py-2">
               <span className="font-mono text-[10.5px] whitespace-nowrap text-soft">{n}</span>
               <span className="flex-1">
-                <Sk w={55} h={5} c="#1E2635" />
+                <Sk w={55} h={5} c="#28396F" />
               </span>
               <Chip kind={k as ChipKind}>{s}</Chip>
             </div>
@@ -139,7 +139,7 @@ function Cbu() {
   return (
     <>
       <div className={`flex min-w-0 flex-1 flex-col overflow-hidden ${card}`}>
-        <div className={`grid grid-cols-[1.4fr_1fr_0.8fr] gap-2 border-b border-[rgba(237,237,234,0.06)] px-3 py-2.5 ${lbl}`}>
+        <div className={`grid grid-cols-[1.4fr_1fr_0.8fr] gap-2 border-b border-[rgb(var(--fg-rgb)/0.06)] px-3 py-2.5 ${lbl}`}>
           <span>VISITOR</span>
           <span>HOST</span>
           <span>STATUS</span>
@@ -147,15 +147,15 @@ function Cbu() {
         <div className="h-[300px] flex-1 overflow-hidden px-2.5 pt-2.5">
           <div className="feed flex flex-col gap-2">
             {rows.map((f, i) => (
-              <div key={i} className="flex items-center gap-2.5 rounded-xl border border-[rgba(237,237,234,0.05)] bg-[#121927] p-2.5">
-                <span className="h-7 w-7 shrink-0 rounded-full bg-[#212938]" />
+              <div key={i} className="flex items-center gap-2.5 rounded-xl border border-[rgb(var(--fg-rgb)/0.05)] bg-[#172A59] p-2.5">
+                <span className="h-7 w-7 shrink-0 rounded-full bg-[#2A3D78]" />
                 <span className="flex flex-1 flex-col gap-[5px]">
                   <Sk w={f.a} />
-                  <Sk w={f.b} h={5} c="#1E2635" />
+                  <Sk w={f.b} h={5} c="#28396F" />
                 </span>
                 <span
                   className="rounded-full px-2 py-1 font-mono text-[9px]"
-                  style={f.ok ? { background: "var(--accent-soft)", color: "var(--accent)" } : { background: "rgba(237,237,234,0.08)", color: "#C9CBC5" }}
+                  style={f.ok ? { background: "var(--accent-soft)", color: "var(--accent)" } : { background: "rgb(var(--fg-rgb)/0.08)", color: "#DAD9DC" }}
                 >
                   {f.l}
                 </span>
@@ -164,33 +164,33 @@ function Cbu() {
           </div>
         </div>
       </div>
-      <div className="float-y hidden h-[300px] w-[150px] shrink-0 flex-col gap-2 self-center rounded-[30px] border-[5px] border-[#1B2231] bg-[#0E1420] px-[9px] py-2.5 shadow-[0_24px_50px_rgba(0,0,0,0.5)] sm:flex">
-        <span className="h-[5px] w-[46px] self-center rounded-[3px] bg-[#1B2231]" />
+      <div className="float-y hidden h-[300px] w-[150px] shrink-0 flex-col gap-2 self-center rounded-[30px] border-[5px] border-[#223468] bg-[#122450] px-[9px] py-2.5 shadow-[0_24px_50px_rgba(0,0,0,0.5)] sm:flex">
+        <span className="h-[5px] w-[46px] self-center rounded-[3px] bg-[#223468]" />
         <span className="flex items-center justify-between font-mono text-[9px] text-dim">
           MINI APP <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" />
         </span>
-        <div className="flex flex-col gap-2 rounded-[14px] border bg-[#141B27] p-2.5" style={{ borderColor: "var(--accent-line)" }}>
+        <div className="flex flex-col gap-2 rounded-[14px] border bg-[#1A2E60] p-2.5" style={{ borderColor: "var(--accent-line)" }}>
           <span className="flex items-center gap-[7px]">
-            <span className="h-6 w-6 rounded-full bg-[#2C3546]" />
+            <span className="h-6 w-6 rounded-full bg-[#384E92]" />
             <span className="flex flex-1 flex-col gap-1">
               <Sk w={80} h={6} />
-              <Sk w={50} h={4} c="#1E2635" />
+              <Sk w={50} h={4} c="#28396F" />
             </span>
           </span>
-          <Sk w={92} h={4} c="#1E2635" />
-          <Sk w={70} h={4} c="#1E2635" />
+          <Sk w={92} h={4} c="#28396F" />
+          <Sk w={70} h={4} c="#28396F" />
           <span className="flex gap-1.5">
-            <span className="inline-flex h-[26px] flex-1 items-center justify-center rounded-[9px] bg-accent text-ink">
+            <span className="inline-flex h-[26px] flex-1 items-center justify-center rounded-[9px] bg-gold text-on-gold">
               <IconCheck />
             </span>
-            <span className="inline-flex h-[26px] flex-1 items-center justify-center rounded-[9px] bg-[#212938] text-mute">
+            <span className="inline-flex h-[26px] flex-1 items-center justify-center rounded-[9px] bg-[#2A3D78] text-mute">
               <IconX />
             </span>
           </span>
         </div>
         {[70, 55].map((w) => (
-          <span key={w} className="flex items-center gap-1.5 rounded-[10px] bg-[#121927] p-[7px]">
-            <span className="h-4 w-4 rounded-full bg-[#212938]" />
+          <span key={w} className="flex items-center gap-1.5 rounded-[10px] bg-[#172A59] p-[7px]">
+            <span className="h-4 w-4 rounded-full bg-[#2A3D78]" />
             <span className="flex-1">
               <Sk w={w} h={5} />
             </span>
@@ -211,25 +211,25 @@ const BLOCKS = [
 ];
 function Gps() {
   return (
-    <div className="relative min-h-[340px] flex-1 overflow-hidden rounded-2xl border border-[rgba(237,237,234,0.06)] bg-[#0A0F18]">
+    <div className="relative min-h-[340px] flex-1 overflow-hidden rounded-2xl border border-[rgb(var(--fg-rgb)/0.06)] bg-[#0B1636]">
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-        <rect width="400" height="300" fill="#151E2C" />
+        <rect width="400" height="300" fill="#1B2F64" />
         {BLOCKS.map(([x, y, w, h], i) => (
-          <rect key={i} x={x} y={y} width={w} height={h} rx="6" fill="#101826" />
+          <rect key={i} x={x} y={y} width={w} height={h} rx="6" fill="#11224C" />
         ))}
         <path d={PATH_A} fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="route" opacity="0.9" />
-        <path d={PATH_B} fill="none" stroke="rgba(237,237,234,0.55)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="route" />
+        <path d={PATH_B} fill="none" stroke="rgb(var(--fg-rgb)/0.55)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="route" />
         <circle cx="370" cy="83" r="5" fill="var(--accent)" />
         <circle cx="370" cy="83" r="12" fill="none" stroke="var(--accent)" strokeWidth="1.5" className="ring-fade" />
         <g className="car" style={{ offsetPath: `path('${PATH_A}')` }}>
           <circle r="15" fill="var(--accent-soft)" className="ring-fade" />
-          <circle r="6.5" fill="var(--accent)" stroke="#070A10" strokeWidth="2" />
+          <circle r="6.5" fill="var(--accent)" stroke="#0B1636" strokeWidth="2" />
         </g>
         <g className="car" style={{ offsetPath: `path('${PATH_B}')`, animationDuration: "9s", animationDelay: "-3s" }}>
-          <circle r="5.5" fill="#EDEDEA" stroke="#070A10" strokeWidth="2" />
+          <circle r="5.5" fill="#FAF3E1" stroke="#0B1636" strokeWidth="2" />
         </g>
       </svg>
-      <div className="absolute top-3 left-3 flex min-w-[132px] flex-col gap-[7px] rounded-xl border border-[rgba(237,237,234,0.1)] bg-[rgba(9,13,21,0.82)] px-3 py-2.5 backdrop-blur-md">
+      <div className="absolute top-3 left-3 flex min-w-[132px] flex-col gap-[7px] rounded-xl border border-[rgb(var(--fg-rgb)/0.1)] bg-[rgba(9,18,46,0.82)] px-3 py-2.5 backdrop-blur-md">
         <span className="flex items-center justify-between gap-2.5">
           <span className="font-mono text-[11px] text-fg">BUS-12</span>
           <Chip kind="ok">ONLINE</Chip>
@@ -247,12 +247,12 @@ function Gps() {
           </span>
         </span>
       </div>
-      <div className="absolute top-3 right-3 flex h-[34px] w-[34px] items-center justify-center rounded-full border border-[rgba(237,237,234,0.1)] bg-[rgba(9,13,21,0.82)] font-mono text-[10px] text-accent">
+      <div className="absolute top-3 right-3 flex h-[34px] w-[34px] items-center justify-center rounded-full border border-[rgb(var(--fg-rgb)/0.1)] bg-[rgba(9,18,46,0.82)] font-mono text-[10px] text-accent">
         N
       </div>
-      <div className="absolute right-3 bottom-3 flex flex-col overflow-hidden rounded-[10px] border border-[rgba(237,237,234,0.1)]">
-        <span className="flex h-[30px] w-8 items-center justify-center border-b border-[rgba(237,237,234,0.08)] bg-[rgba(9,13,21,0.85)] text-base text-soft">+</span>
-        <span className="flex h-[30px] w-8 items-center justify-center bg-[rgba(9,13,21,0.85)] text-base text-soft">−</span>
+      <div className="absolute right-3 bottom-3 flex flex-col overflow-hidden rounded-[10px] border border-[rgb(var(--fg-rgb)/0.1)]">
+        <span className="flex h-[30px] w-8 items-center justify-center border-b border-[rgb(var(--fg-rgb)/0.08)] bg-[rgba(9,18,46,0.85)] text-base text-soft">+</span>
+        <span className="flex h-[30px] w-8 items-center justify-center bg-[rgba(9,18,46,0.85)] text-base text-soft">−</span>
       </div>
     </div>
   );
@@ -280,13 +280,13 @@ function Credit() {
                   02
                 </span>
               ) : (
-                <span className="inline-flex h-[26px] w-[26px] items-center justify-center rounded-full border border-[#2C3546] font-mono text-[10px] text-[#5E6676]">
+                <span className="inline-flex h-[26px] w-[26px] items-center justify-center rounded-full border border-[#384E92] font-mono text-[10px] text-[#8A9ACB]">
                   03
                 </span>
               )}
               <span className={`hidden sm:inline ${lbl}`}>{n}</span>
             </span>
-            {i < 2 && <span className="h-px flex-1 bg-[#212938]" />}
+            {i < 2 && <span className="h-px flex-1 bg-[#2A3D78]" />}
           </span>
         ))}
       </div>
@@ -296,7 +296,7 @@ function Credit() {
           <span className="text-accent">▲</span>
         </span>
         <svg width="100%" height="110" viewBox="0 0 400 110" preserveAspectRatio="none">
-          <path d="M0 30H400M0 60H400M0 90H400" stroke="#1A2130" strokeWidth="1" />
+          <path d="M0 30H400M0 60H400M0 90H400" stroke="#223468" strokeWidth="1" />
           <path d="M0 98 C40 92 60 70 100 74 S160 48 200 54 S260 26 300 32 S360 10 400 12 L400 110 L0 110Z" fill="var(--accent-soft)" />
           <path
             className="draw"
@@ -307,7 +307,7 @@ function Credit() {
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-        <span className="block h-[5px] overflow-hidden rounded-[3px] bg-[#1A2130]">
+        <span className="block h-[5px] overflow-hidden rounded-[3px] bg-[#223468]">
           <span className="fill-bar block h-full rounded-[3px] bg-accent" />
         </span>
       </div>
@@ -319,11 +319,11 @@ function Credit() {
             [62, "off", "NEW"],
           ] as const
         ).map(([w, k, s]) => (
-          <div key={s} className="flex items-center gap-2.5 rounded-[10px] bg-[#0E1420] px-2.5 py-2">
-            <span className="h-[22px] w-[22px] rounded-[7px] bg-[#1A2232]" />
+          <div key={s} className="flex items-center gap-2.5 rounded-[10px] bg-[#122450] px-2.5 py-2">
+            <span className="h-[22px] w-[22px] rounded-[7px] bg-[#223468]" />
             <span className="flex flex-1 flex-col gap-1">
               <Sk w={w} h={6} />
-              <Sk w={w - 25} h={4} c="#1E2635" />
+              <Sk w={w - 25} h={4} c="#28396F" />
             </span>
             <Chip kind={k}>{s}</Chip>
           </div>
@@ -336,12 +336,12 @@ function Credit() {
 /* ---------------- 5. FaceDetection ---------------- */
 function Cam({ n, face, delay = 0 }: { n: string; face?: boolean; delay?: number }) {
   return (
-    <div className="relative min-h-[130px] overflow-hidden rounded-xl border border-[rgba(237,237,234,0.06)] bg-[#0F1622]">
+    <div className="relative min-h-[130px] overflow-hidden rounded-xl border border-[rgb(var(--fg-rgb)/0.06)] bg-[#11224C]">
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-        <rect width="100" height="100" fill="#0F1622" />
-        <path d="M0 70 L100 58 L100 100 L0 100Z" fill="#131B29" />
-        <circle cx="50" cy="45" r="15" fill="#222B3B" />
-        <path d="M24 100c3-18 13-28 26-28s23 10 26 28" fill="#222B3B" />
+        <rect width="100" height="100" fill="#11224C" />
+        <path d="M0 70 L100 58 L100 100 L0 100Z" fill="#182B5C" />
+        <circle cx="50" cy="45" r="15" fill="#2E4282" />
+        <path d="M24 100c3-18 13-28 26-28s23 10 26 28" fill="#2E4282" />
         {face && (
           <>
             <path d="M30 22h-8v8M70 22h8v8M30 78h-8v-8M70 78h8v-8" fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" />
@@ -349,8 +349,8 @@ function Cam({ n, face, delay = 0 }: { n: string; face?: boolean; delay?: number
           </>
         )}
       </svg>
-      <span className="absolute top-2 left-2 inline-flex items-center gap-[5px] rounded-md bg-[rgba(9,13,21,0.7)] px-1.5 py-[3px] font-mono text-[9px] text-soft">
-        <span className="rec h-[5px] w-[5px] rounded-full bg-[#FF6B5B]" />
+      <span className="absolute top-2 left-2 inline-flex items-center gap-[5px] rounded-md bg-[rgba(9,18,46,0.7)] px-1.5 py-[3px] font-mono text-[9px] text-soft">
+        <span className="rec h-[5px] w-[5px] rounded-full bg-accent" />
         CAM {n}
       </span>
     </div>
@@ -374,14 +374,14 @@ function Face() {
       <div className="hidden min-w-0 flex-1 flex-col gap-1.5 sm:flex">
         <span className={`px-0.5 pt-0.5 pb-1 ${lbl}`}>EVENTS</span>
         {logs.map(([k, s], i) => (
-          <div key={i} className="flex items-center gap-2 rounded-[10px] bg-[#0E1420] p-2">
+          <div key={i} className="flex items-center gap-2 rounded-[10px] bg-[#122450] p-2">
             <span
-              className="h-6 w-6 rounded-[7px] border bg-[#212938]"
+              className="h-6 w-6 rounded-[7px] border bg-[#2A3D78]"
               style={{ borderColor: k === "ok" ? "var(--accent-line)" : "transparent" }}
             />
             <span className="flex flex-1 flex-col gap-1">
               <Sk w={70} h={5} />
-              <Sk w={40} h={4} c="#1E2635" />
+              <Sk w={40} h={4} c="#28396F" />
             </span>
             <Chip kind={k}>{s}</Chip>
           </div>
@@ -409,13 +409,13 @@ function Bio() {
             className="sweep absolute inset-0 rounded-full"
             style={{ background: "conic-gradient(from 0deg, transparent 0deg, transparent 250deg, var(--accent) 360deg)" }}
           />
-          <div className="absolute inset-[3px] rounded-full border border-[rgba(237,237,234,0.06)] bg-[#0B1019]" />
+          <div className="absolute inset-[3px] rounded-full border border-[rgb(var(--fg-rgb)/0.06)] bg-[#0D1B3E]" />
           <svg className="absolute inset-[30px]" width="130" height="130" viewBox="80 50 240 260" fill="none" strokeLinecap="round">
             {FP_L.map((d, i) => (
               <path key={d} d={d} className="ring-fade" style={{ animationDelay: `${i * 0.3}s` }} stroke="var(--accent)" strokeWidth="7" />
             ))}
             {FP_R.map((d, i) => (
-              <path key={d} d={d} className="ring-fade" style={{ animationDelay: `${0.45 + i * 0.3}s` }} stroke="#4A5366" strokeWidth="7" />
+              <path key={d} d={d} className="ring-fade" style={{ animationDelay: `${0.45 + i * 0.3}s` }} stroke="#5C70B0" strokeWidth="7" />
             ))}
           </svg>
         </div>
@@ -427,8 +427,8 @@ function Bio() {
       <div className="hidden min-w-0 flex-1 flex-col justify-center gap-1.5 sm:flex">
         <span className={`px-0.5 pt-0.5 pb-1 ${lbl}`}>ACCESS LOG</span>
         {log.map(([k, s], i) => (
-          <div key={i} className="flex items-center gap-2 rounded-[10px] bg-[#0E1420] px-2.5 py-2">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={k === "ok" ? "var(--accent)" : "#5E6676"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <div key={i} className="flex items-center gap-2 rounded-[10px] bg-[#122450] px-2.5 py-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={k === "ok" ? "var(--accent)" : "#8A9ACB"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17" />
               <path d="M2 21h20" />
               <path d="M12 12v.01" />
